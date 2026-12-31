@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Byte Champions - Learn to Code!</title>
+<style>
+  :root { --c:#7c4dff; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Trebuchet MS","Comic Sans MS",Arial,sans-serif; font-size:20px; color:#2b2b4b;
+         background:linear-gradient(160deg,#6a5cff,#33b5ff 60%,#5eead4); min-height:100vh; }
+  button { font-family:inherit; font-size:inherit; cursor:pointer; border:none; border-radius:14px; padding:10px 18px;
+           background:#fff; color:#2b2b4b; box-shadow:0 4px 0 rgba(0,0,0,.2); }
+  button:active { transform:translateY(3px); box-shadow:0 1px 0 rgba(0,0,0,.2); }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  button.big { background:#ffb300; font-weight:bold; }
+  button.go { background:#22c55e; color:#fff; font-weight:bold; }
+  #top { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; background:rgba(20,10,80,.85); color:#fff; padding:10px 18px; position:sticky; top:0; z-index:5; }
+  #top .av { font-size:34px; }
+  #top .xp { width:140px; height:14px; background:#ffffff33; border-radius:8px; overflow:hidden; }
+  #top .xp i { display:block; height:100%; background:#ffd600; }
+  #top .sp { flex:1; }
+  #app { max-width:960px; margin:18px auto; padding:0 14px 60px; }
+  .card { background:#fff; border-radius:22px; padding:22px 26px; margin-bottom:18px; box-shadow:0 8px 0 rgba(0,0,0,.15); border-top:12px solid var(--c); }
+  .card h1,.card h2,.card h3 { margin:.2em 0 .4em; }
+  .crumb { font-size:15px; color:#777; display:flex; justify-content:space-between; }
+  .bar { height:12px; background:#eee; border-radius:8px; overflow:hidden; margin:8px 0 14px; }
+  .bar i { display:block; height:100%; background:var(--c); transition:width .3s; }
+  .body p,.body li { line-height:1.5; }
+  code { background:#eef; color:#c2185b; padding:1px 6px; border-radius:6px; font-family:Consolas,monospace; font-size:.9em; }
+  .code { position:relative; margin:12px 0; }
+  .code pre { background:#1e1e2e; color:#a6e3a1; padding:14px; border-radius:12px; overflow:auto; font:15px/1.45 Consolas,monospace; margin:0; max-height:420px; }
+  .code .copy { position:absolute; top:6px; right:6px; font-size:13px; padding:4px 10px; }
+  .tip { background:#fff8d6; border-left:8px solid #ffc107; padding:8px 14px; border-radius:10px; margin:10px 0; }
+  .try { border:3px dashed var(--c); border-radius:14px; padding:10px; margin:12px 0; }
+  .try textarea { width:100%; height:170px; font:15px/1.4 Consolas,monospace; border-radius:8px; border:2px solid #ccc; padding:8px; }
+  .try iframe { width:100%; height:170px; border:2px solid #ccc; border-radius:8px; background:#fff; margin-top:8px; }
+  .nav { display:flex; justify-content:space-between; align-items:center; margin-top:18px; }
+  .opt { display:block; width:100%; text-align:left; margin:10px 0; padding:14px 18px; background:#f2f0ff; }
+  .opt.ok { background:#b9f6ca; } .opt.bad { background:#ffcdd2; animation:shake .4s; }
+  @keyframes shake { 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
+  .msg { margin:10px 0; padding:10px 14px; border-radius:10px; background:#f5f5f5; }
+  .stars { font-size:56px; letter-spacing:6px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:14px; }
+  .pf { text-align:center; padding:16px; font-size:22px; }
+  .pf .av { font-size:56px; display:block; }
+  .avs button { font-size:30px; padding:6px 10px; margin:4px; }
+  .avs button.sel { background:#ffd600; }
+  input[type=text] { font:inherit; padding:10px; border-radius:10px; border:3px solid #ccc; width:100%; max-width:320px; }
+  .mission { background:linear-gradient(90deg,#ffd600,#ff9100); border:none; color:#3a2200; }
+  .mod h3 { margin-top:0; }
+  .secs { display:flex; flex-wrap:wrap; gap:10px; margin-top:10px; }
+  .secs button { background:#f2f0ff; text-align:left; font-size:17px; }
+  .secs button.done { background:#c8f7d4; }
+  .secs button.ex { background:#ffe0b2; }
+  .badges { display:flex; flex-wrap:wrap; gap:12px; }
+  .bd { width:90px; text-align:center; font-size:13px; }
+  .bd b { display:block; font-size:42px; }
+  .bd.off { opacity:.25; filter:grayscale(1); }
+  .step { display:flex; gap:10px; align-items:flex-start; padding:10px; border-radius:12px; background:#f7f7ff; margin:8px 0; }
+  .step.done { background:#d7fbe0; }
+  .step input { width:26px; height:26px; flex:none; margin-top:3px; }
+  .hint { display:none; background:#fff8d6; padding:6px 10px; border-radius:8px; margin-top:6px; font-size:17px; }
+  .hint.show { display:block; }
+  .vis { display:none; margin:10px 0 4px; } .vis.show { display:block; }
+  button.watch { background:#7c4dff; color:#fff; font-weight:bold; }
+  .secs button.ty { background:#c8f7d4; }
+  .secs button.drill { background:#f2f0ff; }
+  .tstats { display:flex; flex-wrap:wrap; gap:6px 24px; font-weight:bold; margin-top:6px; }
+  #tt { font:24px/1.8 Consolas,monospace; background:#1e1e2e; color:#7f849c; padding:18px; border-radius:14px; white-space:pre-wrap; word-break:break-word; user-select:none; }
+  #tt .ok { color:#a6e3a1; } #tt .sk { color:#45475a; }
+  #tt .cur { background:#f9e2af; color:#1e1e2e; border-radius:3px; animation:blink 1s steps(2) infinite; }
+  #tt .err { background:#f38ba8 !important; color:#1e1e2e; }
+  @keyframes blink { 50% { background:#fff3c4; } }
+  .key { display:inline-block; min-width:42px; padding:2px 12px; border-radius:8px; background:#fff; border:3px solid #333; border-bottom-width:7px; font:bold 22px Consolas,monospace; text-align:center; }
+  .small { font-size:15px; padding:3px 10px; }
+  details { margin:10px 0; } summary { cursor:pointer; font-weight:bold; }
+  #toasts { position:fixed; right:14px; bottom:14px; z-index:30; display:flex; flex-direction:column; gap:8px; }
+  .toast { background:#222; color:#fff; padding:10px 18px; border-radius:12px; animation:pop .3s; }
+  @keyframes pop { from{transform:scale(.5);opacity:0} }
+  .overlay { position:fixed; inset:0; background:#0009; z-index:20; display:flex; align-items:center; justify-content:center; padding:14px; }
+  .modal { background:#fff; border-radius:22px; padding:24px; max-width:520px; width:100%; text-align:center; max-height:90vh; overflow:auto; }
+  .modal .row { display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+  .conf { position:fixed; top:-40px; font-size:28px; z-index:40; pointer-events:none; animation:fall 2.6s linear forwards; }
+  @keyframes fall { to { transform:translateY(110vh) rotate(540deg); } }
+  .cert { text-align:center; border:14px double #b8860b; padding:40px 20px; background:#fffdf0; }
+  .cert h1 { font-size:46px; color:#b8860b; }
+  @media print { body { background:#fff; } #top,.noprint,#toasts { display:none !important; } .card { box-shadow:none; } }
+</style>
+</head>
+<body>
+<div id="top" hidden></div>
+<div id="app"></div>
+<div id="toasts"></div>
+
+<!-- Course content (plain .js files so the course works by double-clicking this page) -->
+<script>window.COURSE = { modules: [] };</script>
+<script src="data/m1-welcome.js"></script>
+<script src="data/m2-html.js"></script>
+<script src="data/m3-javascript.js"></script>
+<script src="data/m4-thinking.js"></script>
+<script src="data/m5-functions-clicks.js"></script>
+<script src="data/m6-website-project.js"></script>
+<script src="data/m7-game-project.js"></script>
+<script src="data/exercise-visuals.js"></script>
+<script src="data/typing.js"></script>
+<script src="visuals.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
